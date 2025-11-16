@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EKOLO - Dashboard Administrateur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary: #ffa000;
+            --background: #f5f5f5;
+            --text: #333;
+            --light-text: #666;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            opacity: 0.5;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--primary-light));
+        }
+
+        .section-title {
+            color: var(--primary-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .section-content {
+            line-height: 1.8;
+            color: var(--light-text);
+        }
+
+        .section-content p {
+            margin-bottom: 1.2rem;
+        }
+
+        .section-content h3 {
+            color: var(--primary-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .section-content h4 {
+            color: var(--primary);
+            margin-top: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .section-content ul, .section-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            background-color: rgba(46, 125, 50, 0.1);
+            border-left: 3px solid var(--primary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .code-block {
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .alert-box {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            border-color: #2e7d32;
+            color: #1b5e20;
+        }
+
+        .alert-warning {
+            background-color: #fff8e1;
+            border-color: #ff8f00;
+            color: #e65100;
+        }
+
+        .alert-danger {
+            background-color: #ffebee;
+            border-color: #c62828;
+            color: #b71c1c;
+        }
+
+        .alert-info {
+            background-color: #e3f2fd;
+            border-color: #1976d2;
+            color: #0d47a1;
+        }
+
+        footer {
+            background-color: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-tagline {
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        
+        /* Navigation */
+        .nav-container {
+            background-color: var(--primary-dark);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .nav-link.active {
+            background-color: var(--secondary);
+        }
+        
+        /* Module Overview */
+        .module-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        .module-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .module-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+        
+        .module-description {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 99;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background-color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">🌍 EKOLO DASHBOARD</h1>
+            <p class="tagline">Guide Complet du Dashboard Administrateur</p>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#introduction" class="nav-link active">Introduction</a></li>
+                <li class="nav-item"><a href="#modules" class="nav-link">Modules</a></li>
+                <li class="nav-item"><a href="#conclusion" class="nav-link">Conclusion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content container">
+        <section id="introduction" class="section animate-fade-in">
+            <h2 class="section-title">🧭 Introduction</h2>
+            <div class="section-content">
+                <p>Le <strong>Dashboard Administrateur EKOLO</strong> est le cœur du système de supervision et de gestion de la plateforme citoyenne <strong>EKOLO</strong>. Il permet aux administrateurs (autorités municipales, ONG ou superviseurs) de <strong>piloter toutes les opérations liées aux signalements, aux utilisateurs, aux campagnes et aux récompenses</strong>.</p>
+                
+                <h3>🎯 Objectif principal</h3>
+                <p>Offrir un <strong>outil centralisé, intelligent et transparent</strong> pour :</p>
+                <ul>
+                    <li>Superviser et valider les signalements citoyens.</li>
+                    <li>Gérer les équipes d'intervention et planifier les opérations.</li>
+                    <li>Suivre les statistiques environnementales et les tendances locales.</li>
+                    <li>Communiquer efficacement avec les citoyens.</li>
+                    <li>Maintenir un haut niveau de traçabilité et de transparence.</li>
+                </ul>
+                
+                <div class="highlight">
+                    <strong>💡 Vision :</strong> Transformer la gestion environnementale urbaine grâce à une plateforme intelligente qui connecte citoyens, autorités et partenaires écologiques.
+                </div>
+            </div>
+        </section>
+
+        <section id="modules" class="section animate-fade-in delay-1">
+            <h2 class="section-title">📊 Modules du Dashboard</h2>
+            <div class="section-content">
+                <p>Le Dashboard EKOLO est organisé en plusieurs modules spécialisés qui couvrent tous les aspects de la gestion environnementale :</p>
+                
+                <div class="module-overview">
+                    <div class="module-card">
+                        <div class="module-icon">🔐</div>
+                        <h3 class="module-title">Connexion & Profil Admin</h3>
+                        <p class="module-description">Gestion sécurisée des accès administrateur et personnalisation des profils.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">📋</div>
+                        <h3 class="module-title">Gestion des Signalements</h3>
+                        <p class="module-description">Validation, classification et suivi des signalements citoyens en temps réel.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">👥</div>
+                        <h3 class="module-title">Gestion des Utilisateurs</h3>
+                        <p class="module-description">Administration de la communauté, réputation et système de sanctions.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">🧹</div>
+                        <h3 class="module-title">Gestion des Campagnes</h3>
+                        <p class="module-description">Organisation et suivi des actions collectives de nettoyage et sensibilisation.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">🏆</div>
+                        <h3 class="module-title">Système de Récompenses</h3>
+                        <p class="module-description">Attribution de points, badges et gestion des partenariats.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">📈</div>
+                        <h3 class="module-title">Statistiques & Rapports</h3>
+                        <p class="module-description">Analyses détaillées et génération de rapports personnalisés.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">🗑️</div>
+                        <h3 class="module-title">Poubelles Intelligentes</h3>
+                        <p class="module-description">Surveillance et optimisation de la collecte des déchets via IoT.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">🛡️</div>
+                        <h3 class="module-title">Sécurité & Conformité</h3>
+                        <p class="module-description">Protection des données et conformité RGPD.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">🆘</div>
+                        <h3 class="module-title">Support & Assistance</h3>
+                        <p class="module-description">Centre d'aide et gestion des tickets de support.</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-icon">🧩</div>
+                        <h3 class="module-title">Personnalisation</h3>
+                        <p class="module-description">Adaptation du système aux spécificités de chaque municipalité.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 1: Connexion & Gestion de Profil Admin -->
+        <section class="section animate-fade-in delay-2">
+            <h2 class="section-title">1️⃣ CONNEXION & GESTION DE PROFIL ADMIN</h2>
+            <div class="section-content">
+                <h3>Fonctionnalités principales</h3>
+                <ul>
+                    <li>Un <strong>administrateur</strong> peut se <strong>connecter</strong>, <strong>créer un compte</strong> et <strong>se déconnecter</strong>.</li>
+                    <li>Il peut gérer son <strong>profil personnel</strong> : modifier son nom, ajouter une photo, changer ses coordonnées ou son mot de passe.</li>
+                    <li>L'authentification sécurisée garantit la traçabilité des actions et la protection des données.</li>
+                </ul>
+                
+                <div class="highlight">
+                    💡 <strong>Objectif :</strong> assurer que chaque action soit liée à un compte administrateur identifié pour des raisons de transparence et d'audit.
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 2: Gestion des Signalements -->
+        <section class="section animate-fade-in delay-3">
+            <h2 class="section-title">2️⃣ MODULE DE GESTION DES SIGNALEMENTS</h2>
+            <div class="section-content">
+                <h3>Objectif</h3>
+                <p>Superviser, valider et organiser le traitement de tous les signalements citoyens envoyés via l'application mobile EKOLO.</p>
+                
+                <h3>2.1 Tableau de bord des signalements en temps réel</h3>
+                
+                <h4>Vue "Aujourd'hui"</h4>
+                <p>Affiche la liste des signalements reçus dans les dernières 24 heures avec un indicateur de priorité :</p>
+                <ul>
+                    <li>🟢 <strong>Normal</strong></li>
+                    <li>🟡 <strong>Moyen</strong></li>
+                    <li>🔴 <strong>Urgent</strong></li>
+                </ul>
+                
+                <h4>Compteurs en temps réel</h4>
+                <ul>
+                    <li>Signalements en attente</li>
+                    <li>Signalements terminés</li>
+                    <li>Signalements en cours</li>
+                    <li>Signalements résolus</li>
+                </ul>
+                
+                <h4>Carte thermique</h4>
+                <p>Visualisation géographique de la densité des signalements par quartier.</p>
+                
+                <h3>Fonctionnalités détaillées</h3>
+                
+                <h4>A. Métriques en Temps Réel</h4>
+                <ul>
+                    <li>Nombre total de signalements (📈 avec tendance mensuelle)</li>
+                    <li>Taux de résolution (%)</li>
+                    <li>Campagnes actives (progression vs objectifs)</li>
+                    <li>Utilisateurs inscrits (taux de croissance)</li>
+                    <li>Badges distribués (statistiques de distribution)</li>
+                    <li>Quartiers couverts (carte de densité)</li>
+                </ul>
+                
+                <h4>B. Carte Interactive de Pollution</h4>
+                <p>Code couleur intelligent :</p>
+                <ul>
+                    <li>🟥 <strong>Rouge</strong> : Zones critiques (>80 %) — Intervention urgente</li>
+                    <li>🟧 <strong>Orange</strong> : Zones modérées (40–79 %) — Surveillance renforcée</li>
+                    <li>🟩 <strong>Vert</strong> : Zones propres (<40 %) — Maintenance</li>
+                </ul>
+                <p>Filtres dynamiques : par type de déchet, période, gravité. Zooms dynamiques ("clusters") permettant de visualiser les signalements individuels.</p>
+                
+                <h4>C. Graphiques Analytics Avancés</h4>
+                <ul>
+                    <li>Évolution des signalements sur 12 mois</li>
+                    <li>Types de déchets les plus fréquents (camembert interactif)</li>
+                    <li>Progression des campagnes : Objectifs vs Réalisations</li>
+                    <li>Heatmap temporelle (heures/jours d'activité)</li>
+                </ul>
+                
+                <div class="highlight">
+                    🧠 L'administrateur peut aussi effectuer des recherches globales via la barre de recherche intelligente.
+                </div>
+                
+                <h3>2.2 Processus de validation détaillé</h3>
+                
+                <h4>Double validation :</h4>
+                <p><strong>1. Validation automatique par l'IA</strong></p>
+                <ul>
+                    <li>Vérifie la qualité photo/vidéo</li>
+                    <li>Détecte les doublons (même lieu à 10 m près)</li>
+                    <li>Analyse le type de déchet</li>
+                    <li>Vérifie la localisation</li>
+                </ul>
+                
+                <p><strong>2. Validation manuelle par l'administrateur</strong></p>
+                <ul>
+                    <li>Consulte les résultats de l'IA via un <strong>chatbot descriptif</strong></li>
+                    <li>Prend la <strong>décision finale</strong></li>
+                    <li>Peut <strong>mettre en attente</strong> les cas complexes</li>
+                </ul>
+                
+                <h4>Critères d'annulation technique</h4>
+                <ul>
+                    <li>Photo/Vidéo floue ou illisible</li>
+                    <li>Localisation erronée</li>
+                    <li>Doublon détecté</li>
+                    <li>Contenu inapproprié</li>
+                    <li>Description manquante</li>
+                </ul>
+                
+                <h3>2.3 Système d'assignation et planification</h3>
+                
+                <h4>Planification intelligente</h4>
+                <ul>
+                    <li>Répartition des signalements par <strong>quartier</strong></li>
+                    <li>Affectation des équipes selon <strong>spécialisation et localisation</strong></li>
+                    <li>Gestion du matériel selon <strong>type de déchet</strong></li>
+                    <li>Définition des <strong>horaires d'intervention</strong> (matin, soir, nuit)</li>
+                </ul>
+                
+                <h4>Outils terrain</h4>
+                <ul>
+                    <li>Carte interactive sur téléphone/GPS/montre connectée</li>
+                    <li>Alertes en temps réel des signalements proches</li>
+                    <li>Réorganisation dynamique si passage en zone rouge</li>
+                    <li>Photos <strong>avant/après</strong> obligatoires</li>
+                </ul>
+                
+                <h4>Ordres de mission</h4>
+                <ul>
+                    <li>Fiches automatiques avec <strong>QR code</strong></li>
+                    <li>Instructions détaillées + photos du signalement</li>
+                    <li>Suivi GPS en temps réel</li>
+                </ul>
+                
+                <h3>2.4 Centre de décision intégré</h3>
+                
+                <h4>Actions disponibles pendant le traitement</h4>
+                <div class="code-block">🟢 ACTIONS IMMÉDIATES :
+[Valider] [Mettre en attente] [Annuler] [Sanctionner] [Mettre en quarantaine]
+
+🔧 OPTIONS AVANCÉES :
+[Ajuster délai] [Contacter utilisateur] [Réassigner] [Modifier priorité]</div>
+                
+                <h4>Décisions centralisées</h4>
+                <ul>
+                    <li>Rejets, sanctions et validations gérés dès réception</li>
+                    <li>Section <strong>"Quarantaine"</strong> pour cas à analyser</li>
+                    <li>Historique décisionnel complet avec preuves</li>
+                </ul>
+                
+                <h3>2.5 Suivi et traçabilité</h3>
+                
+                <h4>Journal d'audit détaillé</h4>
+                <ul>
+                    <li>Date/heure de réception</li>
+                    <li>Admin responsable</li>
+                    <li>Actions effectuées</li>
+                    <li>Équipe assignée</li>
+                    <li>Dates d'intervention</li>
+                    <li>Photos avant/après</li>
+                    <li>Échanges utilisateur</li>
+                </ul>
+                
+                <h4>Statuts disponibles</h4>
+                <ul>
+                    <li>⏳ En attente</li>
+                    <li>🔄 En cours</li>
+                    <li>✅ Terminé</li>
+                    <li>❌ Annulé</li>
+                    <li>⚠️ Sanctionné</li>
+                    <li>🟡 En quarantaine</li>
+                </ul>
+                
+                <h3>2.6 Communication utilisateur</h3>
+                
+                <h4>Retours automatiques</h4>
+                <ul>
+                    <li>Validation → "Votre signalement a été pris en charge."</li>
+                    <li>Annulation → "Votre signalement a été annulé pour [motif]."</li>
+                    <li>Sanction → "Votre compte a été limité pour [raison]."</li>
+                    <li>Terminé → "Votre signalement a été traité ! Merci."</li>
+                </ul>
+                
+                <h4>Messagerie intégrée</h4>
+                <ul>
+                    <li>Chat direct admin-utilisateur</li>
+                    <li>Messages prédéfinis + personnalisation possible</li>
+                    <li>Historique complet des échanges</li>
+                </ul>
+                
+                <h3>2.7 Section "Quarantaine"</h3>
+                
+                <h4>Utilisation</h4>
+                <ul>
+                    <li>Cas complexes ou ambigus</li>
+                    <li>Décisions nécessitant validation hiérarchique</li>
+                    <li>Comportements suspects</li>
+                </ul>
+                
+                <h4>Avantages</h4>
+                <ul>
+                    <li>Évite les décisions hâtives</li>
+                    <li>Permet une analyse approfondie</li>
+                    <li>Centralise les cas sensibles</li>
+                    <li>Traçabilité renforcée</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Module 3: Gestion des Utilisateurs -->
+        <section class="section animate-fade-in delay-4">
+            <h2 class="section-title">3️⃣ MODULE DE GESTION DES UTILISATEURS</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif général</h3>
+                <p>Administrer la communauté EKOLO, assurer la fiabilité des signalements et garantir la qualité des contributions citoyennes. Ce module centralise la gestion des profils, la réputation des utilisateurs, les restrictions, avertissements et sanctions, afin de maintenir un écosystème participatif sain et responsable.</p>
+                
+                <h3>3.1️⃣ Profil utilisateur détaillé</h3>
+                <p>Chaque utilisateur possède un <strong>profil complet</strong> consultable par l'administrateur.</p>
+                
+                <h4>Informations de base</h4>
+                <ul>
+                    <li>Nom, prénom</li>
+                    <li>Adresse e-mail</li>
+                    <li>Numéro de téléphone</li>
+                    <li>Quartier ou zone géographique</li>
+                </ul>
+                
+                <h4>Statistiques d'activité</h4>
+                <ul>
+                    <li>Nombre total de signalements réalisés</li>
+                    <li><strong>Taux de validation</strong> (signalements acceptés vs annulés)</li>
+                    <li>Points accumulés dans le système de récompense</li>
+                    <li>Badges obtenus</li>
+                    <li>Classement actuel (local, régional ou national)</li>
+                </ul>
+                
+                <h4>Historique complet</h4>
+                <ul>
+                    <li>Liste de tous les signalements avec leur <strong>statut actuel</strong></li>
+                    <li>Historique des <strong>campagnes</strong> auxquelles l'utilisateur a participé</li>
+                    <li>Détails des <strong>récompenses</strong> ou badges reçus</li>
+                    <li>Traces des <strong>interactions avec le support ou l'administration</strong></li>
+                </ul>
+                
+                <div class="highlight">
+                    💡 Ce profil détaillé permet un suivi précis de l'activité et du comportement de chaque citoyen dans l'application.
+                </div>
+                
+                <h3>3.2️⃣ Système de réputation avancé</h3>
+                <p>La réputation permet de <strong>mesurer la fiabilité et l'implication</strong> d'un utilisateur au sein de la communauté.</p>
+                
+                <h4>Critères de calcul du score de fiabilité</h4>
+                <ul>
+                    <li>Qualité des signalements (photos nettes, descriptions précises)</li>
+                    <li>Taux de validation élevé</li>
+                    <li>Ancienneté du compte</li>
+                    <li>Participation régulière aux campagnes collectives</li>
+                </ul>
+                
+                <h4>Niveaux de réputation</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Niveau</th>
+                            <th>Points</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🟢 <strong>Nouveau</strong></td>
+                            <td>0 – 100 pts</td>
+                            <td>Utilisateur débutant</td>
+                        </tr>
+                        <tr>
+                            <td>🔵 <strong>Actif</strong></td>
+                            <td>101 – 500 pts</td>
+                            <td>Utilisateur régulier</td>
+                        </tr>
+                        <tr>
+                            <td>🟣 <strong>Expert</strong></td>
+                            <td>501 – 1000 pts</td>
+                            <td>Utilisateur confirmé</td>
+                        </tr>
+                        <tr>
+                            <td>🟠 <strong>Ambassadeur</strong></td>
+                            <td>1001+ pts</td>
+                            <td>Utilisateur référent de la communauté</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>3.3️⃣ Système de restrictions et sanctions</h3>
+                <p>Le système de modération d'EKOLO repose sur une <strong>progression équilibrée</strong> : encourager les bons comportements, tout en freinant les abus.</p>
+                
+                <h4>3.3.1 Quotas journaliers et ralentissement automatique</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Niveau</th>
+                            <th>Quota journalier</th>
+                            <th>Ralentissement après</th>
+                            <th>Temps d'attente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🟢 Nouveau</td>
+                            <td>4 signalements/jour</td>
+                            <td>3 signalements/2h</td>
+                            <td>30 min</td>
+                        </tr>
+                        <tr>
+                            <td>🔵 Actif</td>
+                            <td>6 signalements/jour</td>
+                            <td>4 signalements/2h</td>
+                            <td>30 min</td>
+                        </tr>
+                        <tr>
+                            <td>🟣 Expert</td>
+                            <td>8 signalements/jour</td>
+                            <td>5 signalements/2h</td>
+                            <td>30 min</td>
+                        </tr>
+                        <tr>
+                            <td>🟠 Ambassadeur</td>
+                            <td>12 signalements/jour</td>
+                            <td>6 signalements/2h</td>
+                            <td>1 h</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight">
+                    💡 Ce système évite le spam, tout en valorisant les utilisateurs actifs et responsables.
+                </div>
+                
+                <h4>Exemple d'application</h4>
+                <ul>
+                    <li><strong>Nouveau</strong> : peut envoyer 4 signalements par jour, avec une pause après 3 signalements consécutifs.</li>
+                    <li><strong>Ambassadeur</strong> : peut signaler jusqu'à 12 fois par jour, mais doit respecter un délai d'1h après 6 signalements successifs.</li>
+                </ul>
+                
+                <h4>3.3.2 Rejets techniques (sans sanction)</h4>
+                <p><strong>Motifs possibles :</strong></p>
+                <ul>
+                    <li>Photo floue ou illisible</li>
+                    <li>Localisation GPS erronée</li>
+                    <li>Description manquante ou incohérente</li>
+                    <li>Signalement doublon</li>
+                    <li>Type de déchet non identifiable</li>
+                    <li>Image ne montrant pas clairement le déchet</li>
+                </ul>
+                
+                <p><strong>Processus de rejet :</strong></p>
+                <ul>
+                    <li>L'admin choisit un <strong>motif précis</strong> de rejet</li>
+                    <li>Aucune perte de point pour l'utilisateur</li>
+                    <li>Message automatique envoyé : "Votre signalement n°X a été rejeté pour [motif]. Vous pouvez le refaire en corrigeant le problème."</li>
+                </ul>
+                
+                <h4>3.3.3 Système d'avertissements (comportement abusif)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Niveau d'avertissement</th>
+                            <th>Déclencheur</th>
+                            <th>Message à l'utilisateur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Avertissement 1 (auto)</strong></td>
+                            <td>3 photos non conformes</td>
+                            <td>"Veuillez signaler uniquement des déchets."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Avertissement 2 (auto)</strong></td>
+                            <td>Photos offensantes ou fausses</td>
+                            <td>"Comportement suspect détecté."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Avertissement 3 (manuel)</strong></td>
+                            <td>Comportement répété</td>
+                            <td>"Un admin vous contactera pour éclaircissement."</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight">
+                    💡 Ce système progressif permet de corriger les comportements sans pénaliser immédiatement.
+                </div>
+                
+                <h4>3.3.4 Sanctions graduelles</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Niveau</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Durée</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td>Automatique</td>
+                            <td>Limitation à 2 signalements/jour</td>
+                            <td>3 jours</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td>Manuelle</td>
+                            <td>Suspension du compte</td>
+                            <td>7 jours</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td>Manuelle (validation requise)</td>
+                            <td>Bannissement permanent</td>
+                            <td>Définitif</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p><strong>Motifs courants :</strong></p>
+                <ul>
+                    <li>Contournement des limitations</li>
+                    <li>Signalements frauduleux ou trompeurs</li>
+                    <li>Photos inappropriées répétées</li>
+                    <li>Harcèlement ou contenu illégal</li>
+                </ul>
+                
+                <h4>3.3.5 Détection automatique et manuelle des abus</h4>
+                <p><strong>Détection par IA :</strong></p>
+                <ul>
+                    <li>Photos inappropriées (visages, contenus sensibles)</li>
+                    <li>Signalements frauduleux (images d'internet, lieux incohérents)</li>
+                    <li>Activité robotique (rythme de signalement suspect)</li>
+                </ul>
+                
+                <p><strong>Détection par l'admin :</strong></p>
+                <ul>
+                    <li>Contournement via multi-comptes</li>
+                    <li>Fausse description ou signalement volontairement mensonger</li>
+                    <li>Utilisation de la plateforme à des fins nuisibles</li>
+                </ul>
+                
+                <h3>3.4️⃣ Outils de modération manuelle</h3>
+                
+                <h4>Actions disponibles pour l'administrateur</h4>
+                <ul>
+                    <li>✅ <strong>Valider / Rejeter</strong> un signalement</li>
+                    <li>⚠️ <strong>Émettre un avertissement</strong> (automatique ou manuel)</li>
+                    <li>⏳ <strong>Limiter temporairement</strong> un utilisateur</li>
+                    <li>🚫 <strong>Suspendre / Bannir</strong> un compte</li>
+                    <li>💬 <strong>Contacter directement</strong> l'utilisateur pour explication</li>
+                </ul>
+                
+                <h4>Journal de modération</h4>
+                <ul>
+                    <li>Enregistrement automatique de <strong>toutes les actions</strong></li>
+                    <li>Détails : motif, date, admin responsable</li>
+                    <li>Historique complet de chaque utilisateur (Validations, rejets, avertissements, suspensions, bannissements, etc.)</li>
+                    <li>Possibilité de revenir sur une décision en cas d'erreur</li>
+                </ul>
+                
+                <h3>📋 Résumé des niveaux de contrôle</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Nature</th>
+                            <th>Conséquence</th>
+                            <th>Objectif</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🔧 <strong>Rejet technique</strong></td>
+                            <td>Correction simple</td>
+                            <td>Aucune pénalité</td>
+                            <td>Améliorer la qualité</td>
+                        </tr>
+                        <tr>
+                            <td>⚠️ <strong>Avertissement</strong></td>
+                            <td>Préventif</td>
+                            <td>Rappel à l'ordre</td>
+                            <td>Corriger le comportement</td>
+                        </tr>
+                        <tr>
+                            <td>🚫 <strong>Sanction</strong></td>
+                            <td>Répressive</td>
+                            <td>Limitation ou bannissement</td>
+                            <td>Protéger la communauté</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight">
+                    💡 <strong>Conclusion :</strong> Ce module offre un système complet de <strong>gestion des utilisateurs</strong>, combinant transparence, équité et prévention. L'administrateur garde le contrôle total sur les comportements, tout en récompensant les utilisateurs vertueux et actifs.
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 4: Gestion des Campagnes -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">4️⃣ MODULE DE GESTION DES CAMPAGNES</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif général</h3>
+                <p>Créer, organiser et suivre <strong>toutes les actions collectives de nettoyage, sensibilisation et reboisement</strong> menées via la plateforme EKOLO. Ce module permet à l'administrateur de planifier les campagnes, valider les propositions citoyennes ou institutionnelles, et mesurer les impacts environnementaux.</p>
+                
+                <h3>4.1️⃣ Création de campagne — Étape par étape</h3>
+                
+                <h4>🏗️ Informations de base</h4>
+                <p>Lors de la création d'une campagne, l'administrateur ou l'organisateur doit renseigner les éléments suivants :</p>
+                <ul>
+                    <li><strong>Titre</strong> et <strong>description détaillée</strong> de la campagne</li>
+                    <li><strong>Date et heure</strong> de début et de fin</li>
+                    <li><strong>Lieu précis</strong> (adresse complète + point géolocalisé sur carte)</li>
+                    <li><strong>Nombre maximum de participants</strong> autorisés</li>
+                    <li><strong>Type de campagne</strong> :
+                        <ul>
+                            <li>🧼 Nettoyage</li>
+                            <li>🌱 Plantation</li>
+                            <li>♻️ Tri sélectif</li>
+                            <li>🗣️ Sensibilisation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Entité organisatrice</strong> : ONG, Municipalité, Groupe citoyen, Établissement scolaire, etc.</li>
+                    <li><strong>Coordonnées de la campagne</strong> visibles sur la <strong>carte dédiée</strong> du dashboard (section "Campagnes actives").</li>
+                </ul>
+                
+                <h4>⚙️ Configuration avancée</h4>
+                <ul>
+                    <li><strong>Équipements nécessaires</strong> : gants, sacs, pinces, masques, etc.</li>
+                    <li><strong>Public cible</strong> : familles, adultes, jeunes, écoles, professionnels.</li>
+                    <li><strong>Conditions météo alternatives</strong> : possibilité de reprogrammer en cas d'intempéries.</li>
+                </ul>
+                
+                <div class="highlight">
+                    💡 Ce processus garantit que chaque campagne soit claire, bien encadrée et adaptée au public visé.
+                </div>
+                
+                <h3>4.2️⃣ Système d'approbation des campagnes</h3>
+                
+                <h4>🧍‍♀️ Campagnes citoyennes</h4>
+                <ul>
+                    <li>Validation <strong>obligatoire</strong> par un administrateur avant publication.</li>
+                    <li>L'admin vérifie la conformité avec les valeurs et objectifs EKOLO.</li>
+                </ul>
+                
+                <h4>🌍 Campagnes ONG</h4>
+                <ul>
+                    <li>Validation <strong>accélérée</strong> pour les ONG partenaires certifiées.</li>
+                    <li>L'administrateur peut <strong>renseigner lui-même</strong> toutes les informations transmises par l'ONG (si l'organisation n'a pas accès au dashboard).</li>
+                </ul>
+                
+                <h4>🏛️ Campagnes municipales</h4>
+                <ul>
+                    <li>Publication <strong>directe</strong> possible après vérification.</li>
+                    <li>L'administrateur du dashboard peut également <strong>renseigner lui-même</strong> les informations reçues de la municipalité.</li>
+                </ul>
+                
+                <h4>✅ Critères d'approbation</h4>
+                <ul>
+                    <li>Cohérence avec les <strong>objectifs environnementaux</strong> d'EKOLO</li>
+                    <li><strong>Sécurité</strong> des participants garantie</li>
+                    <li><strong>Respect</strong> des réglementations locales</li>
+                    <li>Capacité de l'organisateur à <strong>gérer efficacement</strong> l'événement</li>
+                </ul>
+                
+                <h3>4.3️⃣ Outils de promotion intégrés</h3>
+                
+                <h4>🧾 Générateur de visuels automatiques</h4>
+                <ul>
+                    <li>Création d'affiches personnalisées avec le <strong>logo EKOLO</strong> et les détails de la campagne.</li>
+                </ul>
+                
+                <h4>💬 Messages prérédigés</h4>
+                <p>Modèles de <strong>textes prêts à l'emploi</strong> pour :</p>
+                <ul>
+                    <li>Réseaux sociaux (Facebook, X, Instagram)</li>
+                    <li>SMS et notifications push</li>
+                    <li>Emails d'invitation ou de relance</li>
+                </ul>
+                
+                <h4>📍 Ciblage automatique</h4>
+                <ul>
+                    <li>Envoi automatique de <strong>notifications</strong> aux utilisateurs situés dans un <strong>rayon de 5 km</strong> autour du lieu de la campagne.</li>
+                </ul>
+                
+                <h4>⏰ Système de relance intelligent</h4>
+                <p>Rappels automatiques :</p>
+                <ul>
+                    <li>48 h avant l'événement</li>
+                    <li>24 h avant le début</li>
+                    <li>Possibilité de relance post-événement pour le bilan</li>
+                </ul>
+                
+                <h3>4.4️⃣ Suivi en temps réel pendant la campagne</h3>
+                
+                <h4>📊 Tableau de bord "Live"</h4>
+                <p>L'administrateur dispose d'un suivi dynamique et actualisé en direct :</p>
+                <ul>
+                    <li>Nombre de participants <strong>présents sur site</strong></li>
+                    <li>Photos/Vidéos partagées <strong>avant et après</strong> l'événement</li>
+                    <li>Estimation de la <strong>quantité de déchets collectés</strong> (par type et volume)</li>
+                    <li>Signalement d'<strong>incidents ou alertes sécurité</strong> (pour intervention rapide d'une équipe municipale)</li>
+                </ul>
+                
+                <h4>🧰 Outils de modération</h4>
+                <ul>
+                    <li><strong>Exclusion immédiate</strong> d'un participant en cas de comportement inapproprié → Une <strong>sanction</strong> pourra ensuite être appliquée sur l'application EKOLO.</li>
+                    <li><strong>Arrêt d'urgence</strong> de la campagne par l'administrateur (météo, incident, problème technique).</li>
+                </ul>
+                
+                <div class="highlight">
+                    💬 Ces outils assurent le bon déroulement, la sécurité et la fiabilité de chaque action sur le terrain.
+                </div>
+                
+                <h3>4.5️⃣ Bilan post-campagne</h3>
+                
+                <h4>📘 Rapport automatique généré</h4>
+                <p>À la fin de chaque campagne, un rapport détaillé est généré automatiquement avec :</p>
+                <ul>
+                    <li><strong>Nombre total</strong> de participants</li>
+                    <li><strong>Volume de déchets collectés</strong>, trié par catégorie</li>
+                    <li><strong>Photos avant / après</strong> de la zone nettoyée</li>
+                    <li><strong>Témoignages et retours</strong> des participants</li>
+                    <li><strong>Impact environnemental calculé</strong> (ex. : équivalent CO₂ évité, surfaces restaurées, arbres plantés, etc.)</li>
+                </ul>
+                
+                <h4>🏅 Reconnaissance des participants</h4>
+                <ul>
+                    <li>Attribution automatique des <strong>points</strong> et <strong>badges</strong> dans le système de gamification EKOLO</li>
+                    <li>Envoi d'un <strong>message de remerciement personnalisé</strong></li>
+                    <li>Génération d'un <strong>certificat de participation</strong> téléchargeable (PDF ou lien direct)</li>
+                </ul>
+                
+                <div class="highlight">
+                    💡 Le rapport final est exportable pour communication interne, partage sur réseaux sociaux ou présentation aux partenaires.
+                </div>
+                
+                <h3>📈 Avantages du module</h3>
+                <ol>
+                    <li>Simplifie la <strong>création, la validation et le suivi</strong> des campagnes citoyennes.</li>
+                    <li>Facilite la <strong>collaboration entre municipalités, ONG et citoyens.</strong></li>
+                    <li>Offre une <strong>communication fluide</strong> et une visibilité accrue grâce aux outils de promotion.</li>
+                    <li>Assure un <strong>suivi mesurable</strong> et un <strong>impact environnemental quantifié.</strong></li>
+                    <li>Renforce l'engagement citoyen à travers un <strong>système de reconnaissance valorisant.</strong></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Module 5: Système de Récompenses -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">5️⃣ SYSTÈME DE RÉCOMPENSES</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif</h3>
+                <p>Permettre à l'administrateur de gérer les points, les badges, les classements, les partenariats et les récompenses physiques ou numériques, tout en maintenant la transparence et la motivation communautaire.</p>
+                
+                <h3>5.1 Attribution manuelle et rapide des points</h3>
+                
+                <h4>Depuis la fiche utilisateur</h4>
+                <p>L'admin accède à : <code>Gestion des utilisateurs → Détails utilisateur</code></p>
+                <p>Il clique sur le bouton <strong>« Attribuer Points »</strong></p>
+                <p>Une fenêtre modale s'ouvre :</p>
+                
+                <div class="code-block">👤 Utilisateur : Mamadou Diop
+📊 Points actuels : 340 pts
+🎯 Niveau : Actif
+
+ATTRIBUTION DE POINTS :
+[+] 10 pts - Signalement exceptionnel
+[+] 20 pts - Participation remarquable  
+[+] 30 pts - Action citoyenne exemplaire
+[+] 50 pts - Contribution exceptionnelle
+[ ] Montant personnalisé : ____ pts
+
+📝 Motif (obligatoire) :
+[ ] Signalement de qualité exceptionnelle
+[ ] Participation à une campagne
+[ ] Aide à un autre utilisateur
+[ ] Autre : _____________
+
+💬 Commentaire : _________________________
+
+[CONFIRMER] [ANNULER]</div>
+                
+                <p>Une fois validé :</p>
+                <ul>
+                    <li>Les points sont <strong>ajoutés instantanément</strong></li>
+                    <li>L'utilisateur reçoit une <strong>notification automatique</strong> :</li>
+                </ul>
+                <div class="highlight">🎉 "Vous avez reçu 30 points pour votre contribution exceptionnelle !"</div>
+                
+                <h4>Attribution groupée (mode rapide)</h4>
+                <div class="code-block">⚡ ATTRIBUTION RAPIDE
+Sélectionnez les utilisateurs :
+[ ] Awa Diop
+[ ] Jean Fall
+[ ] Mariama Sarr
+
+Points : 🔘 10 🔘 20 🔘 30 🔘 50  
+Motif : [Participation à une campagne]  
+[ATTRIBUER À TOUS]</div>
+                
+                <h3>5.2 Gestion des badges</h3>
+                
+                <h4>Tableau de bord</h4>
+                <div class="code-block">🏅 BADGES EXISTANTS
+✅ Premier pas (10 pts)  
+✅ Éclair (30 pts)  
+✅ Engagé (50 pts)  
+✅ Organisateur (100 pts)</div>
+                
+                <h4>Création d'un nouveau badge</h4>
+                <div class="code-block">➕ CRÉER UN BADGE
+Nom : _____________
+Description : _____________
+Points : ___
+Icône : [📷 Upload]
+Couleur : [🎨 Sélecteur]
+Conditions :
+[ ] Nombre de signalements ≥ __
+[ ] Participations campagnes ≥ __
+[ ] Points totaux ≥ __
+[ ] Autre : _____________
+[ENREGISTRER]</div>
+                
+                <p>Les badges peuvent être :</p>
+                <ul>
+                    <li><strong>Automatiques</strong> (basés sur critères)</li>
+                    <li><strong>Manuels</strong> (attribués par un admin)</li>
+                </ul>
+                
+                <h3>5.3 Système de classement et scoring</h3>
+                
+                <h4>Calcul du Score Final</h4>
+                <p>Le score de chaque utilisateur est calculé selon cette formule :</p>
+                <div class="highlight"><strong>Score = Points totaux + Bonus fiabilité + Bonus ancienneté - Pénalités rejets</strong></div>
+                
+                <h4>Composantes du calcul :</h4>
+                <ul>
+                    <li>🟢 <strong>Points totaux</strong> : Tous les points accumulés (signalements, campagnes, parrainage)</li>
+                    <li>🟡 <strong>Bonus fiabilité</strong> : Taux de validation × 100 (ex: 95% = 95 points bonus)</li>
+                    <li>🔵 <strong>Bonus ancienneté</strong> : Nombre de mois actif × 2 (ex: 6 mois = 12 points)</li>
+                    <li>🔴 <strong>Pénalités rejets</strong> : Nombre de rejets (30 derniers jours) × 5</li>
+                </ul>
+                
+                <h4>Exemple concret :</h4>
+                <div class="code-block">Utilisateur avec :
+• 340 points totaux
+• 92% de taux de validation → +92 points
+• 8 mois d'ancienneté → +16 points  
+• 2 rejets récents → -10 points
+
+SCORE FINAL = 340 + 92 + 16 - 10 = 438 points</div>
+                
+                <h3>5.4 Classement des quartiers - Indice de Propreté (IPE)</h3>
+                
+                <h4>Calcul de l'Indice de Propreté</h4>
+                <p>L'IPE mesure la propreté d'un quartier sur 100% :</p>
+                <div class="highlight"><strong>IPE = Taux résolution + Bonus campagnes + Bonus participation - Malus déchets dangereux</strong></div>
+                
+                <h4>Composantes détaillées :</h4>
+                <ul>
+                    <li>📈 <strong>Taux de résolution</strong> : (Signalements résolus ÷ Signalements totaux) × 100</li>
+                    <li>🎯 <strong>Bonus campagnes</strong> : Nombre de campagnes réussies × 5 points</li>
+                    <li>👥 <strong>Bonus participation</strong> : (Utilisateurs actifs ÷ Population quartier) × 50 points</li>
+                    <li>⚠️ <strong>Malus déchets dangereux</strong> : Nombre de déchets dangereux × 10 points</li>
+                </ul>
+                
+                <h4>Plafond :</h4>
+                <p>L'IPE est limité à 100% maximum</p>
+                
+                <h4>Exemple de calcul :</h4>
+                <div class="code-block">Quartier avec :
+• 120 signalements résolus / 150 totaux → 80% de taux
+• 3 campagnes réussies → +15 points
+• 75 utilisateurs actifs / 500 habitants → +7.5 points
+• 2 déchets dangereux → -20 points
+
+IPE = 80 + 15 + 7.5 - 20 = 82.5%</div>
+                
+                <h3>5.5 Catalogue de récompenses</h3>
+                
+                <h4>Interface principale</h4>
+                <div class="code-block">🎁 BOUTIQUE EKOLO
+
+RÉCOMPENSES NUMÉRIQUES :
+✅ Bon d'achat 5€ - 100 pts [Stock: 47]
+✅ Crédit téléphone 5€ - 120 pts [Stock: 23]
+
+RÉCOMPENSES PHYSIQUES :
+✅ Gourde EKOLO - 200 pts [Stock: 12]
+✅ T-shirt coton - 300 pts [Stock: 8]
+✅ Kit écologique - 500 pts [Stock: 5]
+
+[+ AJOUTER UNE RÉCOMPENSE]</div>
+                
+                <h4>Création d'une nouvelle récompense</h4>
+                <div class="code-block">Nom : ___________
+Type : [Numérique / Physique]
+Coût en points : ___
+Stock initial : ___
+Partenaire : ___________
+[ENREGISTRER]</div>
+                
+                <h3>5.6 Validation des demandes de récompenses</h3>
+                <div class="code-block">📦 DEMANDES EN ATTENTE
+👤 Awa Diop → Gourde EKOLO (200 pts)
+Points avant : 340 | après : 140  
+Date : 24/10/2024 14:30  
+Statut : ⏳ En attente
+
+[✅ APPROUVER] - Génère QR Code
+[❌ REFUSER] - Motif : _______
+[🕒 REPORTER] - +24h
+
+→ QR Code : EKO-GD-7X9B2-2024  
+→ Partenaire : Boutique Verte  
+→ Retrait : 12 Rue Parchappe</div>
+                
+                <h3>5.7 Module Partenariats</h3>
+                
+                <h4>Tableau de bord</h4>
+                <div class="code-block">🤝 PARTENAIRES ACTIFS
+
+ENTREPRISES :
+✅ Orange Sénégal (Crédits téléphoniques)
+✅ Casino Dakar (Bons d'achat)
+ONG :
+✅ Green Africa (Équipements + Formations)</div>
+                
+                <h4>Ajout d'un nouveau partenaire</h4>
+                <div class="code-block">➕ NOUVEAU PARTENARIAT
+Type : [Entreprise / ONG / Institution]
+Nom : ___________
+Contact : ___________
+Email : ___________
+Collaboration :
+[ ] Financement [ ] Matériel [ ] Formation [ ] Autre
+Valeur estimée : ______
+Durée : __/__/__ → __/__/__
+[ENREGISTRER]</div>
+                
+                <h3>5.8 Tableau de bord analytique</h3>
+                <div class="code-block">📊 ANALYSE DU SYSTÈME RÉCOMPENSES
+
+POINTS ATTRIBUÉS CE MOIS :
+• Signalements : 12 450 pts  
+• Campagnes : 2 100 pts  
+• Parrainages : 450 pts  
+
+RÉCOMPENSES :
+• Numériques : 67%  
+• Physiques : 28%  
+• Prestige : 5%
+
+COÛT MOYEN PAR UTILISATEUR ACTIF : 45€/an
+ROI GLOBAL : +285%</div>
+                
+                <h3>5.9 Parrainage et alertes</h3>
+                
+                <h4>Tableau de bord parrainage</h4>
+                <div class="code-block">👥 TOP PARRAINS DU MOIS
+1. Awa Diop - 15 filleuls (+225 pts)
+2. Jean Fall - 12 filleuls (+180 pts)
+3. Mariama Sarr - 8 filleuls (+120 pts)
+
+Taux de conversion : 68%
+Rétention filleuls : 82%</div>
+                
+                <h4>Alertes automatiques</h4>
+                <div class="code-block">🔔 ALERTES
+⚠️ Stock faible : Gourdes (3 restantes)
+⚠️ Partenaire à relancer : Orange (expire dans 15j)
+✅ Succès : 10 000 points distribués ce mois
+📈 Tendance : +25% demandes de crédits téléphone</div>
+                
+                <h3>5.10 Rapports automatiques</h3>
+                <div class="code-block">📑 GÉNÉRER RAPPORT
+Période : [01/10/2024 → 31/10/2024]
+Sections :
+[✓] Points attribués
+[✓] Récompenses distribuées  
+[✓] Partenariats actifs
+[✓] Analyse coût-bénéfice
+[✓] Recommandations
+
+Format : [PDF / Excel / PowerPoint]
+[GÉNÉRER] [PLANIFIER MENSUEL]</div>
+            </div>
+        </section>
+
+        <!-- Module 6: Statistiques et Rapports -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">6️⃣ STATISTIQUES ET RAPPORTS</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif</h3>
+                <p>Fournir une vision <strong>data-driven</strong> de l'impact environnemental et du comportement citoyen, afin d'aider à la prise de décision, à l'évaluation des politiques publiques et à l'amélioration continue du service.</p>
+                
+                <h3>6.1 Tableaux de bord personnalisables</h3>
+                <p>L'administrateur peut accéder à plusieurs <strong>vues dynamiques</strong> adaptées à ses besoins :</p>
+                
+                <h4>Vue globale</h4>
+                <p>Affiche les principales métriques (signalements, validations, temps de traitement, taux de participation). Permet de visualiser instantanément l'état général de la plateforme.</p>
+                
+                <h4>Vue par quartier</h4>
+                <p>Met en avant les statistiques spécifiques à une zone géographique :</p>
+                <ul>
+                    <li>Volume de signalements par quartier</li>
+                    <li>Type de déchets dominants</li>
+                    <li>Niveau de propreté local</li>
+                    <li>Évolution du taux d'intervention municipale</li>
+                </ul>
+                
+                <h4>Vue temporelle</h4>
+                <p>Analyse de l'évolution des données sur différentes périodes :</p>
+                <ul>
+                    <li>Jour / Semaine / Mois / Trimestre / Année</li>
+                    <li>Comparaison entre périodes</li>
+                    <li>Identification des pics d'activité</li>
+                </ul>
+                
+                <h3>6.2 Métriques détaillées</h3>
+                
+                <h4>6.2.1 Métriques d'activité</h4>
+                
+                <p><strong>Signalements :</strong></p>
+                <ul>
+                    <li>Nombre total reçus (toutes périodes confondues)</li>
+                    <li>Taux de croissance (comparaison avec la période précédente)</li>
+                    <li>Répartition par type de déchet (plastique, organique, métallique, etc.)</li>
+                    <li>Temps moyen de validation et de traitement</li>
+                    <li>Signalements résolus vs en attente</li>
+                </ul>
+                
+                <p><strong>Campagnes citoyennes :</strong></p>
+                <ul>
+                    <li>Nombre total organisées</li>
+                    <li>Taux de participation (nombre de participants / population cible)</li>
+                    <li>Taux de réussite (objectifs atteints)</li>
+                    <li>Impact environnemental estimé (quantité de déchets collectés, zones nettoyées)</li>
+                </ul>
+                
+                <h4>6.2.2 Métriques de qualité</h4>
+                <ul>
+                    <li><strong>Taux de validation</strong> : pourcentage de signalements acceptés après vérification</li>
+                    <li><strong>Score de satisfaction utilisateur</strong> : moyenne des notes laissées après intervention municipale</li>
+                    <li><strong>Indice de propreté urbaine</strong> : calculé selon le volume de signalements et leur résolution par quartier</li>
+                    <li><strong>Taux d'erreurs / rejets techniques</strong> : pourcentage de signalements invalides ou incomplets</li>
+                </ul>
+                
+                <h4>6.2.3 Métriques communautaires</h4>
+                
+                <p><strong>Croissance des utilisateurs :</strong></p>
+                <ul>
+                    <li>Nouveaux inscrits sur la période</li>
+                    <li>Taux de conversion (inscrits → utilisateurs actifs)</li>
+                </ul>
+                
+                <p><strong>Engagement citoyen :</strong></p>
+                <ul>
+                    <li>Fréquence moyenne d'utilisation (par semaine / par mois)</li>
+                    <li>Nombre moyen de signalements par utilisateur</li>
+                    <li>Participation aux campagnes</li>
+                </ul>
+                
+                <p><strong>Rétention :</strong></p>
+                <ul>
+                    <li>Pourcentage d'utilisateurs restant actifs après 30, 60 et 90 jours</li>
+                    <li>Taux de retour après inactivité</li>
+                </ul>
+                
+                <h3>6.3 Outils d'analyse avancée</h3>
+                
+                <h4>Corrélations</h4>
+                <p>Identifier les relations entre différents facteurs, par exemple :</p>
+                <ul>
+                    <li>Influence de la météo (pluie, chaleur) sur le volume de signalements</li>
+                    <li>Impact des jours fériés et week-ends</li>
+                    <li>Variation selon les saisons ou événements spéciaux</li>
+                </ul>
+                
+                <h4>Prévisions automatiques (IA)</h4>
+                <ul>
+                    <li>Estimation du nombre futur de signalements par quartier</li>
+                    <li>Anticipation des périodes critiques (saison des pluies, fêtes locales, etc.)</li>
+                </ul>
+                
+                <h4>Détection de tendances</h4>
+                <ul>
+                    <li>Identification de pics anormaux d'un type de déchet</li>
+                    <li>Cartographie des zones en détérioration</li>
+                    <li>Recommandations automatiques d'action</li>
+                </ul>
+                
+                <h3>6.4 Génération et diffusion des rapports</h3>
+                
+                <h4>Rapports automatiques planifiés</h4>
+                <ul>
+                    <li><strong>Quotidiens</strong> → destinés aux équipes de terrain (suivi des signalements récents)</li>
+                    <li><strong>Hebdomadaires</strong> → pour les responsables municipaux (analyse opérationnelle)</li>
+                    <li><strong>Mensuels</strong> → pour la direction, les élus ou les partenaires (vision stratégique)</li>
+                </ul>
+                
+                <h4>Personnalisation des rapports</h4>
+                <ul>
+                    <li>Sélection des métriques à inclure</li>
+                    <li>Choix du format (tableaux, graphiques, cartes interactives)</li>
+                    <li>Période d'analyse configurable</li>
+                    <li>Possibilité de filtrer par quartier, type de déchet, ou type d'intervention</li>
+                </ul>
+                
+                <h4>Export et partage</h4>
+                <ul>
+                    <li><strong>Formats disponibles</strong> : PDF, Excel, PowerPoint</li>
+                    <li><strong>Envoi automatique</strong> : par email aux destinataires configurés (élus, services techniques, ONG partenaires)</li>
+                    <li><strong>Archivage sécurisé</strong> : conservation de l'historique des rapports pour suivi longitudinal</li>
+                </ul>
+                
+                <h3>6.5 Nouvelles fonctionnalités clés (à intégrer)</h3>
+                
+                <h4>Déchets les plus fréquents</h4>
+                <p>L'admin peut visualiser un classement des types de déchets les plus signalés.</p>
+                <div class="highlight">→ <em>Exemple : plastique = 42 %, verre = 18 %, organique = 12 %</em></div>
+                
+                <h4>Quartiers les plus sales</h4>
+                <p>Classement dynamique des zones présentant les taux de signalements les plus élevés.</p>
+                <div class="highlight">→ Permet de prioriser les interventions municipales.</div>
+                
+                <h4>Carte de chaleur (heatmap)</h4>
+                <p>Représentation visuelle des zones critiques pour mieux cibler les actions de nettoyage.</p>
+            </div>
+        </section>
+
+        <!-- Module 7: Poubelles Intelligentes -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">7️⃣ MODULE DE GESTION DES POUBELLES INTELLIGENTES</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif général</h3>
+                <p>Intégrer les <strong>poubelles connectées</strong> au Dashboard afin de permettre à l'Admin de <strong>superviser, planifier et optimiser</strong> la collecte des déchets en temps réel, grâce à l'IA, la géolocalisation et les données capteurs.</p>
+                
+                <h3>7.1 Communication en temps réel</h3>
+                <div class="code-block">POUBELLE → CLOUD EKOLO → IA → DASHBOARD ADMIN</div>
+                <p>Les poubelles transmettent en continu :</p>
+                <ul>
+                    <li>Le <strong>niveau de remplissage</strong>, la <strong>production énergétique</strong>, l'<strong>état de fonctionnement</strong>.</li>
+                    <li>Les données sont traitées par l'IA pour générer des <strong>alertes intelligentes</strong> et des <strong>recommandations automatiques</strong>.</li>
+                </ul>
+                
+                <h3>7.2 Section "Poubelles intelligentes" du Dashboard</h3>
+                
+                <h4>7.2.1 Tableau de bord global</h4>
+                <ul>
+                    <li>Nombre de poubelles connectées et en service.</li>
+                    <li>Statut des collectes planifiées.</li>
+                    <li>Production énergétique (solaire).</li>
+                    <li>Quantité de déchets triés par jour.</li>
+                    <li>Liste des alertes actives : batterie faible, panne de compression, remplissage critique.</li>
+                </ul>
+                
+                <h4>7.2.2 Carte interactive</h4>
+                <ul>
+                    <li>Localisation de toutes les poubelles avec codes couleur :
+                        <ul>
+                            <li>🟢 <60% : Normal</li>
+                            <li>🟡 60–85% : Surveillance</li>
+                            <li>🔴 >85% : Intervention</li>
+                            <li>⚫ Hors ligne</li>
+                        </ul>
+                    </li>
+                    <li>Fonctions : clic sur poubelle → fiche détaillée, filtres (zone, statut, type alerte), itinéraire optimisé, clusterisation automatique.</li>
+                </ul>
+                
+                <h3>7.3 Fiche détaillée d'une poubelle</h3>
+                <p>Contient toutes les informations utiles à la décision :</p>
+                <ul>
+                    <li><strong>Localisation et statut</strong> (surveillance, urgence, hors ligne).</li>
+                    <li><strong>Taux de remplissage par compartiment</strong> (plastique, métal, organique).</li>
+                    <li><strong>Performance énergétique</strong> : production solaire, batterie, signal réseau.</li>
+                    <li><strong>Historique de collecte et d'entretien</strong> : dernière et prochaine intervention.</li>
+                    <li><strong>Statistiques de tri et de compression</strong> : cycles/jour, taux d'erreurs, uptime.</li>
+                </ul>
+                
+                <h3>7.4 Système d'alerte et actions Admin</h3>
+                
+                <h4>7.4.1 Niveaux d'alerte</h4>
+                <ul>
+                    <li><strong>Niveau 1 – Information :</strong> surveillance, tri normal, batterie stable.</li>
+                    <li><strong>Niveau 2 – Attention :</strong> batterie <30%, remplissage >80%, anomalies mineures.</li>
+                    <li><strong>Niveau 3 – Urgence :</strong> batterie <10%, panne système, effraction, débordement.</li>
+                </ul>
+                
+                <h4>7.4.2 Actions rapides</h4>
+                <p>Depuis la fiche poubelle :</p>
+                <ul>
+                    <li>📞 <strong>Contacter équipe terrain</strong></li>
+                    <li>🗓️ <strong>Planifier collecte</strong></li>
+                    <li>🔧 <strong>Demander maintenance</strong></li>
+                    <li>📊 <strong>Générer rapport</strong></li>
+                    <li>⚙️ <strong>Configurer à distance</strong></li>
+                </ul>
+                
+                <h3>7.5 Planification et gestion des collectes</h3>
+                <ul>
+                    <li>Module de <strong>planification intelligente</strong> regroupant les poubelles selon zone et niveau de remplissage.</li>
+                    <li>Optimisation automatique des tournées (distance, priorité, charge utile).</li>
+                    <li>Possibilité de <strong>drag & drop</strong> pour réassigner les interventions.</li>
+                    <li>Génération automatique de <strong>fiches d'intervention</strong>.</li>
+                </ul>
+                
+                <h4>Assignation aux équipes</h4>
+                <ul>
+                    <li>Affectation manuelle ou automatique selon disponibilité et zone.</li>
+                    <li>Notification push envoyée aux équipes terrain avec fiche complète + QR code validation.</li>
+                </ul>
+                
+                <h3>7.6 Statistiques et rapports</h3>
+                
+                <h4>7.6.1 Tableaux analytiques</h4>
+                <ul>
+                    <li>Quantité de déchets collectés (jour, semaine, mois).</li>
+                    <li>Taux de tri et recyclage.</li>
+                    <li>Économies d'énergie et réduction CO₂.</li>
+                    <li>Classement des meilleures poubelles.</li>
+                </ul>
+                
+                <h4>7.6.2 Rapports automatiques</h4>
+                <ul>
+                    <li><strong>Quotidiens :</strong> alertes, incidents, performances énergétiques.</li>
+                    <li><strong>Hebdomadaires :</strong> tendances de remplissage, analyses comparatives.</li>
+                    <li><strong>Mensuels :</strong> impact environnemental, coûts/bénéfices, planification stratégique.</li>
+                </ul>
+                
+                <h3>7.7 Gestion technique et maintenance</h3>
+                <ul>
+                    <li>Suivi des entretiens : nettoyage, calibration, vérification énergétique.</li>
+                    <li>Création automatique de <strong>tickets maintenance</strong> selon alertes.</li>
+                    <li>Assignation techniciens et suivi des résolutions.</li>
+                    <li>Paramétrage à distance : seuils d'alerte, compression, calibration IA, mise à jour firmware.</li>
+                </ul>
+                
+                <h3>7.8 Intelligence Artificielle</h3>
+                <ul>
+                    <li>Analyse et prédiction du <strong>remplissage futur</strong> et des <strong>besoins en maintenance</strong>.</li>
+                    <li>Recommandations :
+                        <ul>
+                            <li>Regrouper certaines poubelles.</li>
+                            <li>Déplacer des points de collecte.</li>
+                            <li>Augmenter la fréquence dans certaines zones.</li>
+                        </ul>
+                    </li>
+                    <li>IA auto-apprenante ajustant les seuils selon historique et saisonnalité.</li>
+                </ul>
+                
+                <h3>7.9 Intégration avec l'application terrain</h3>
+                <ul>
+                    <li>Synchronisation en temps réel entre Dashboard Admin et app mobile équipes.</li>
+                    <li>L'équipe reçoit notification, fiche mission, itinéraire et QR code.</li>
+                    <li>Validation par scan + photo avant/après → mise à jour automatique du statut.</li>
+                </ul>
+                
+                <h3>7.10 Bénéfices pour l'Admin</h3>
+                <ul>
+                    <li>Vue centralisée sur tout le parc de poubelles.</li>
+                    <li>Diminution du temps de gestion (-60%).</li>
+                    <li>Réduction des déplacements (-40%).</li>
+                    <li>Interventions plus efficaces (+50%).</li>
+                    <li>Maintenance préventive automatisée (-70% pannes).</li>
+                    <li>Décisions basées sur les données (data-driven).</li>
+                    <li>Gestion écoresponsable, proactive et transparente.</li>
+                </ul>
+                
+                <div class="highlight">
+                    💡 <strong>En résumé</strong>, le module "Poubelles intelligentes" du Dashboard Admin fait le lien entre les <strong>capteurs physiques, l'IA, la planification et les équipes terrain</strong>, transformant la gestion des déchets en un écosystème <strong>intelligent, automatisé et durable</strong>.
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 8: Sécurité et Conformité -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">8️⃣ SÉCURITÉ ET CONFORMITÉ</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif</h3>
+                <p>Garantir la protection des données personnelles, la traçabilité des accès et le respect des réglementations (notamment RGPD et normes locales). Ce module vise à assurer la <strong>sécurité, la transparence</strong> et la <strong>fiabilité</strong> du système EKOLO, tant pour les utilisateurs que pour les administrateurs.</p>
+                
+                <h3>8.1 Gestion des accès et des rôles</h3>
+                
+                <h4>Rôles et permissions</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rôle</th>
+                            <th>Accès</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>👑 <strong>Super Admin</strong></td>
+                            <td>Complet</td>
+                            <td>Accès total à toutes les villes, données et configurations système</td>
+                        </tr>
+                        <tr>
+                            <td>🏙️ <strong>Admin Municipal</strong></td>
+                            <td>Restreint à sa ville</td>
+                            <td>Gère les signalements, campagnes, utilisateurs et récompenses de sa collectivité</td>
+                        </tr>
+                        <tr>
+                            <td>🧑‍⚖️ <strong>Modérateur</strong></td>
+                            <td>Moyen</td>
+                            <td>Valide signalements, modère contenu et surveille comportements suspects</td>
+                        </tr>
+                        <tr>
+                            <td>📈 <strong>Analyste</strong></td>
+                            <td>Lecture seule</td>
+                            <td>Accès aux statistiques, rapports et métriques environnementales</td>
+                        </tr>
+                        <tr>
+                            <td>💬 <strong>Support Technique</strong></td>
+                            <td>Limité</td>
+                            <td>Consultation du profil utilisateur, traitement des tickets d'assistance</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h4>Sécurisation des sessions</h4>
+                <ul>
+                    <li><strong>Journal de connexion</strong> : Historique détaillé (date, heure, IP, rôle, statut)</li>
+                    <li><strong>Notifications d'accès suspect</strong> : Alerte automatique en cas d'activité inhabituelle</li>
+                    <li><strong>Verrouillage automatique</strong> : Compte suspendu après <strong>3 échecs de connexion</strong></li>
+                    <li><strong>Double authentification (2FA)</strong> : Optionnelle selon le rôle</li>
+                    <li><strong>Expiration des sessions</strong> : Déconnexion après 15 minutes d'inactivité</li>
+                </ul>
+                
+                <h3>8.2 Protection des données</h3>
+                
+                <h4>Chiffrement et confidentialité</h4>
+                <ul>
+                    <li><strong>Chiffrement AES-256</strong> des données sensibles (mots de passe, emails, coordonnées)</li>
+                    <li><strong>Connexion HTTPS obligatoire</strong> avec certificat SSL renouvelé automatiquement</li>
+                    <li><strong>Masquage automatique</strong> des informations critiques dans l'interface (ex. numéros partiels)</li>
+                </ul>
+                
+                <h4>Anonymisation et purge</h4>
+                <ul>
+                    <li><strong>Anonymisation automatique</strong> des utilisateurs inactifs depuis 12 mois (nom remplacé par identifiant aléatoire, données de contact supprimées)</li>
+                    <li><strong>Purge automatique</strong> des logs au-delà de la période de conservation légale</li>
+                    <li><strong>Suppression manuelle</strong> possible via le profil utilisateur → "Supprimer mes données"</li>
+                </ul>
+                
+                <h4>Sauvegardes</h4>
+                <ul>
+                    <li><strong>Sauvegarde automatique quotidienne</strong> (base de données + fichiers)</li>
+                    <li><strong>Conservation sur 30 jours</strong> avec option de restauration</li>
+                    <li><strong>Stockage redondant</strong> sur serveurs sécurisés (région UE)</li>
+                </ul>
+                
+                <h3>8.3 Conformité RGPD et normes locales</h3>
+                
+                <h4>Gestion des consentements</h4>
+                <ul>
+                    <li>Interface dédiée pour visualiser et tracer tous les <strong>consentements utilisateurs</strong></li>
+                    <li><strong>Date, motif et version</strong> de la politique de confidentialité enregistrées</li>
+                    <li>Historique complet des changements pour audit RGPD</li>
+                </ul>
+                
+                <h4>Droits des utilisateurs</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Droit</th>
+                            <th>Description</th>
+                            <th>Action dans EKOLO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🧾 <strong>Information</strong></td>
+                            <td>L'utilisateur connaît les traitements effectués</td>
+                            <td>Politique de confidentialité accessible</td>
+                        </tr>
+                        <tr>
+                            <td>🧹 <strong>Droit à l'oubli</strong></td>
+                            <td>Suppression complète des données personnelles</td>
+                            <td>Formulaire → "Supprimer mon compte"</td>
+                        </tr>
+                        <tr>
+                            <td>📦 <strong>Portabilité</strong></td>
+                            <td>Export des données au format JSON ou CSV</td>
+                            <td>Accessible depuis profil</td>
+                        </tr>
+                        <tr>
+                            <td>✍️ <strong>Rectification</strong></td>
+                            <td>Modification de ses informations personnelles</td>
+                            <td>Directement depuis l'application</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h4>Registre des traitements</h4>
+                <ul>
+                    <li>Tableau interne listant :
+                        <ul>
+                            <li>Type de données collectées</li>
+                            <li>Finalité du traitement</li>
+                            <li>Durée de conservation</li>
+                            <li>Responsable du traitement</li>
+                            <li>Mesures de sécurité associées</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <h4>Audit et conformité</h4>
+                <ul>
+                    <li><strong>Audit interne trimestriel</strong></li>
+                    <li><strong>Rapport de conformité RGPD annuel</strong></li>
+                    <li><strong>Signature d'accords de sous-traitance</strong> avec tous les partenaires hébergeurs</li>
+                </ul>
+                
+                <h3>8.4 Outils d'administration et alertes de sécurité</h3>
+                
+                <h4>Tableau de bord Sécurité</h4>
+                <div class="code-block">🔒 ÉTAT DE SÉCURITÉ — SYSTÈME EKOLO
+✅ 0 intrusion détectée
+✅ 3 sauvegardes valides
+⚠️ 2 comptes verrouillés (tentatives échouées)
+🕒 Dernière vérification : 09/11/2025 - 01:00</div>
+                
+                <h4>Alertes automatiques</h4>
+                <ul>
+                    <li>🚨 Tentative d'accès non autorisé détectée</li>
+                    <li>⚠️ Mauvais mot de passe (3 fois) → Compte verrouillé</li>
+                    <li>⚙️ Anomalie de synchronisation de sauvegarde</li>
+                    <li>📊 Audit RGPD à renouveler sous 30 jours</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Module 9: Support et Assistance -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">9️⃣ SUPPORT ET ASSISTANCE</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif</h3>
+                <p>Offrir un accompagnement complet aux administrateurs et aux utilisateurs, à travers un centre d'aide interactif, un système de tickets avancé et des outils d'analyse performants. Le module Support vise à <strong>garantir une résolution rapide des problèmes</strong>, <strong>maintenir la satisfaction utilisateur</strong> et <strong>faciliter la prise en main du dashboard EKOLO</strong>.</p>
+                
+                <h3>9.1 Centre d'aide pour l'Admin</h3>
+                
+                <h4>Espace "Formation Admin"</h4>
+                <p>Interface d'apprentissage intégrée pour guider les administrateurs dans la gestion du dashboard.</p>
+                
+                <div class="code-block">📚 GUIDES PAR MODULE :
+✅ Signalements — Validation, annulation, sanctions
+✅ Utilisateurs — Profils, restrictions, réputation
+✅ Campagnes — Création, suivi, approbation
+✅ Récompenses — Attribution de points et gestion boutique
+✅ Statistiques — Analyse des données et génération de rapports
+
+🎥 TUTORIELS VIDÉO :
+▶️ Première connexion et configuration initiale
+▶️ Gestion des signalements urgents
+▶️ Résolution des conflits utilisateurs
+▶️ Génération automatique de rapports mensuels
+
+🔧 OUTILS PRATIQUES :
+• Calculateur de points — Estimer l'impact d'une récompense  
+• Simulateur d'intervention — Tester des scénarios en conditions réelles  
+• Générateur de messages — Modèles de communication standardisés</div>
+                
+                <h3>9.2 Support aux utilisateurs</h3>
+                
+                <h4>Interface de gestion des demandes</h4>
+                <p>Tableau de bord pour centraliser et suivre toutes les requêtes des utilisateurs (bugs, questions, litiges...).</p>
+                
+                <div class="code-block">TICKETS EN ATTENTE (12)
+🚨 URGENT — Bug application — 2h d'attente  
+⚠️ NORMAL — Problème de connexion — 5h d'attente  
+🔵 FAIBLE — Question sur les points — 1j d'attente
+
+FILTRES : [Tous] [Non assignés] [En retard] [Résolus]
+
+ACTIONS RAPIDES :
+[📋 Modèles de réponse] [📊 Statistiques] [⚙️ Paramètres]</div>
+                
+                <h3>9.3 Système de tickets avancé</h3>
+                
+                <h4>Création et assignation</h4>
+                <p>Interface simple pour enregistrer, classifier et distribuer les tickets.</p>
+                
+                <div class="code-block">➕ NOUVEAU TICKET
+Type : [Bug technique] [Question d'utilisation] [Problème de compte]
+       [Signalement litigieux] [Suggestion d'amélioration]
+
+Utilisateur concerné : [Rechercher…]
+Priorité : [🔴 Critique] [🟠 Urgent] [🟡 Normal] [🟢 Faible]
+Description : ________________________
+Pièces jointes : [📎 Ajouter fichier]
+
+[AJOUTER LE TICKET] [ASSIGNER À UN AGENT]</div>
+                
+                <h4>Fiche ticket détaillée</h4>
+                <p>Permet de suivre l'historique complet d'une demande.</p>
+                
+                <div class="code-block">🎫 TICKET #TK-48721
+Utilisateur : Awa Diop (awa.diop@email.com)
+Créé : 24/10/2024 14:30 • Statut : 🟡 En cours
+Priorité : 🟠 Urgent • Assigné à : Admin Principal
+
+PROBLÈME :
+"L'application se ferme lorsque je prends une photo"
+
+HISTORIQUE :
+14:30 - Awa : "L'app crash quand je prends une photo"
+15:00 - Admin : "Avez-vous essayé de redémarrer l'app ?"
+15:15 - Awa : "Oui, même problème"
+
+RÉPONSE RAPIDE :
+• "Problème connu — correction en cours"
+• "Vérifiez les permissions de l'appareil photo"
+• "Veuillez mettre à jour l'application"
+
+[✍️ RÉPONDRE] [✅ RÉSOUDRE LE TICKET]</div>
+                
+                <h3>9.4 Outils de communication</h3>
+                
+                <h4>Modèles de réponses intelligents</h4>
+                <p>Bibliothèque de messages automatiques prêts à l'emploi pour accélérer les réponses.</p>
+                
+                <div class="code-block">💬 PROBLÈMES TECHNIQUES :
+✅ "Bug identifié, correction prévue sous 24h"
+✅ "Assurez-vous d'avoir la dernière version de l'application"
+✅ "Redémarrez votre téléphone et réessayez"
+
+💰 QUESTIONS SUR LES POINTS :
+✅ "Les points sont attribués après validation du signalement"
+✅ "Le délai de traitement est de 24 à 48 heures"
+✅ "Contactez-nous si les points n'apparaissent pas après 72h"
+
+⚖️ CONFLITS UTILISATEURS :
+✅ "Votre situation est en cours d'analyse (délai 24h)"
+✅ "Votre signalement a été rejeté pour [motif]"
+✅ "Votre compte a été temporairement limité pour [raison]"</div>
+                
+                <h3>9.5 Tableau de bord Support</h3>
+                <p>Suivi des performances de l'équipe de support et mesure de la satisfaction utilisateur.</p>
+                
+                <div class="code-block">TEMPS DE RÉPONSE MOYEN :
+• Critique : 45 min ✅
+• Urgent : 3 h ✅
+• Normal : 18 h ✅
+• Faible : 2 j ⚠️ (objectif : 1 jour)
+
+TAUX DE SATISFACTION :
+⭐⭐⭐⭐⭐ 78%  
+⭐⭐⭐⭐ 15%  
+⭐⭐⭐ 5%  
+⭐⭐ 2%
+
+BILAN MENSUEL :
+• Tickets ouverts : 147
+• Tickets résolus : 142 (96%)
+• Tickets en retard : 5 (3%)</div>
+                
+                <h3>9.6 Alertes et rapports</h3>
+                
+                <h4>Alertes automatiques</h4>
+                <p>Surveillance en temps réel des tickets critiques et des tendances d'incidents.</p>
+                
+                <div class="code-block">ALERTES :
+⚠️ #TK-48721 — 2h de retard (Critique)
+⚠️ #TK-48715 — 1j de retard (Normal)
+
+TENDANCES :
+📈 +25% de bugs photo ce mois
+💬 +40% de demandes liées aux points
+📉 -5% de satisfaction sur le système de récompenses
+
+RECOMMANDATIONS :
+• Former l'équipe sur les nouveaux bugs
+• Améliorer la communication sur les délais de points
+• Auditer le module Récompenses</div>
+                
+                <h3>9.7 Outils d'analyse et recherche</h3>
+                
+                <h4>Recherche avancée</h4>
+                <p>Système puissant de filtrage et d'analyse des problèmes récurrents.</p>
+                
+                <div class="code-block">RECHERCHE DANS : [Tous les tickets] [Messages] [Utilisateurs]
+Mot-clé : __________________
+Période : [24/10/2024 → 24/11/2024]
+Type : [Tous] [Bugs] [Questions] [Conflits]
+
+[🔎 RECHERCHER] [📤 EXPORTER LES RÉSULTATS]
+
+RÉSULTATS :
+• "Upload photo" — 45 occurrences
+• "Points manquants" — 32 occurrences
+• "Connexion impossible" — 18 occurrences</div>
+                
+                <div class="highlight">
+                    ✅ <strong>Conclusion :</strong> Le module Support et Assistance d'EKOLO garantit une <strong>communication fluide entre les utilisateurs et l'administration</strong>, tout en offrant aux équipes un <strong>écosystème complet de gestion, d'analyse et de formation</strong>.
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 10: Personnalisation -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">🔟 PERSONNALISATION</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif</h3>
+                <p>Adapter le système EKOLO aux besoins spécifiques de chaque municipalité afin d'offrir une expérience unique, adaptée à son identité, son territoire et ses outils internes.</p>
+                
+                <h3>10.1 Configuration du territoire</h3>
+                
+                <div class="code-block">📍 PARAMÉTRAGE GÉOGRAPHIQUE
+
+• DÉFINITION DES ZONES :
+  - Création de zones : quartiers, districts, secteurs
+  - Gestion des frontières administratives et environnementales
+
+• CARTOGRAPHIE PERSONNALISÉE :
+  - Import de cartes spécifiques (SIG, KML, GeoJSON)
+  - Superposition des couches : déchets, signalements, points de collecte
+
+• PÉRIMÈTRES D'INTERVENTION :
+  - Définition des zones couvertes par chaque équipe municipale
+  - Visualisation sur carte avec codes couleurs
+  - Attribution automatique des signalements selon la zone</div>
+                
+                <h3>10.2 Personnalisation de l'expérience</h3>
+                
+                <div class="code-block">🎨 BRANDING MUNICIPAL :
+  - Logo, couleurs et identité visuelle personnalisée
+  - Nom de la plateforme configurable : "EKOLO-Dakar", "EKOLO-Bamako", etc.
+
+💬 MESSAGES PERSONNALISÉS :
+  - Personnalisation des notifications push et emails
+  - Messages de bienvenue, alertes environnementales, messages de campagne
+
+⚙️ WORKFLOWS ADAPTÉS :
+  - Processus de validation ou d'escalade spécifiques à chaque municipalité
+  - Niveaux de droits configurables (agent, superviseur, direction)
+  - Règles locales : délais de traitement, types de sanctions, priorités</div>
+                
+                <h3>10.3 Intégrations et interopérabilité</h3>
+                
+                <div class="code-block">🔗 API & CONNECTEURS :
+  - Connexion avec les systèmes municipaux (CRM, gestion déchets, portail citoyen)
+  - Accès API sécurisé (clé d'authentification, logs d'utilisation)
+
+📤 EXPORT DE DONNÉES :
+  - Formats personnalisés (CSV, XLSX, PDF, XML)
+  - Conformité avec les rapports réglementaires nationaux
+
+🔄 SYNCHRONISATION :
+  - Mise à jour automatique avec les bases de données partenaires
+  - Intégration possible avec Google Maps, OpenStreetMap, SIG, etc.</div>
+                
+                <h3>🧠 Bénéfices</h3>
+                <ul>
+                    <li>✅ Adaptation complète à la réalité locale</li>
+                    <li>✅ Expérience utilisateur cohérente avec la charte de la ville</li>
+                    <li>✅ Simplification de la gouvernance multi-territoriale</li>
+                    <li>✅ Centralisation des flux et interopérabilité avec les outils existants</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Module 11: Notifications et Communication Admin -->
+        <section class="section animate-fade-in">
+            <h2 class="section-title">🛎️ NOTIFICATIONS ET COMMUNICATION ADMIN</h2>
+            <div class="section-content">
+                <h3>🎯 Objectif</h3>
+                <p>Permettre à l'admin de <strong>communiquer efficacement</strong> avec les utilisateurs et les partenaires, de recevoir des retours et alertes, et de gérer certains aspects techniques et paramétrages du dashboard.</p>
+                
+                <h3>11.1 Notifications envoyées par l'admin</h3>
+                <p>L'admin peut envoyer des notifications aux utilisateurs pour les informer sur :</p>
+                
+                <div class="code-block">• Statut de leurs signalements : en attente, en cours, résolu, erreur
+• Nouvelles campagnes : création, mise à jour, rappel
+• Récompenses et badges : attribution, mise à jour, points
+• Avertissements ou sanctions : comportement abusif, signalements invalides
+• Mises à jour de l'application : nouvelles fonctionnalités, correctifs
+• Points et classement : évolution dans le tableau de classement
+• Mises à jour système et alertes techniques : maintenance, bugs connus
+• Informations importantes des municipalités ou ONG partenaires
+• Informations spécifiques au quartier : classement, campagnes en cours, récompenses disponibles</div>
+                
+                <h3>11.2 Notifications reçues par l'admin</h3>
+                <p>L'admin reçoit des notifications sur :</p>
+                
+                <div class="code-block">• Retours et messages des utilisateurs (questions, incidents, feedback)
+• Nouveaux signalements ou alertes critiques
+• Réponses et rapports du support EKOLO
+• Notifications liées aux campagnes, partenariats et événements
+• Alertes techniques du dashboard ou de l'application</div>
+                
+                <h3>11.3 Paramètres modifiables par l'admin</h3>
+                <p>L'admin peut personnaliser certains aspects du dashboard et de l'application :</p>
+                
+                <div class="code-block">• Langue de l'interface : Français, Wolof, Pulaar, Sérère, Diola, Mandingue
+• Thème de l'application : clair / sombre
+• Gestion technique : mises à jour du système, correctifs, maintenance
+• Notifications : activer/désactiver certains types pour les utilisateurs ou pour lui-même
+• Options d'affichage et dashboards personnalisés</div>
+                
+                <h3>11.4 Communication avec le support EKOLO</h3>
+                <p>L'admin peut envoyer des <strong>messages ou rapports</strong> à EKOLO Support concernant :</p>
+                
+                <div class="code-block">• Problèmes techniques sur l'app ou le dashboard
+• Difficultés de gestion ou d'organisation des campagnes
+• Demandes ou retours des partenariats (ONG, entreprises, municipalités)
+• Coordination pour la logistique, les récompenses ou le suivi des signalements
+• Suggestions ou incidents rencontrés lors de la modération ou des opérations</div>
+                
+                <p><strong>Flux de retour :</strong></p>
+                <ul>
+                    <li>L'EKOLO Support peut répondre avec des rapports, solutions, recommandations</li>
+                    <li>Notifications automatiques pour suivi des actions entreprises</li>
+                    <li>Historique complet des communications et interventions pour chaque cas</li>
+                </ul>
+                
+                <h3>11.5 Avantages pour l'admin</h3>
+                <ul>
+                    <li>✅ Communication centralisée avec les utilisateurs et partenaires</li>
+                    <li>✅ Suivi en temps réel des incidents et retours</li>
+                    <li>✅ Gestion complète des notifications personnalisées</li>
+                    <li>✅ Paramétrage flexible pour adapter l'application à la municipalité</li>
+                    <li>✅ Collaboration efficace avec EKOLO Support pour résolution rapide</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section id="conclusion" class="section animate-fade-in">
+            <h2 class="section-title">🏁 Conclusion</h2>
+            <div class="section-content">
+                <h3>Résumé des avantages du Dashboard EKOLO</h3>
+                
+                <div class="alert-box alert-success">
+                    <h4>✅ Centralisation et Efficacité</h4>
+                    <p>Le Dashboard EKOLO offre une vision unifiée de tous les aspects de la gestion environnementale, permettant aux administrateurs de prendre des décisions éclairées basées sur des données en temps réel.</p>
+                </div>
+                
+                <div class="alert-box alert-info">
+                    <h4>🤖 Intelligence Artificielle Intégrée</h4>
+                    <p>L'IA assiste l'administrateur dans la validation des signalements, la détection des abus, la planification optimisée des interventions et la prédiction des tendances.</p>
+                </div>
+                
+                <div class="alert-box alert-warning">
+                    <h4>🌍 Impact Environnemental Mesurable</h4>
+                    <p>Le système permet de quantifier précisément l'impact des actions menées, tant au niveau local que global, avec des indicateurs clairs et des rapports détaillés.</p>
+                </div>
+                
+                <div class="alert-box alert-success">
+                    <h4>👥 Engagement Citoyen Renforcé</h4>
+                    <p>Grâce au système de récompenses, de classements et de reconnaissance, la plateforme motive et fidélise les citoyens engagés dans la propreté de leur environnement.</p>
+                </div>
+                
+                <div class="alert-box alert-info">
+                    <h4>🛡️ Sécurité et Conformité</h4>
+                    <p>Respect strict des réglementations en vigueur (RGPD) et protection avancée des données personnelles des utilisateurs.</p>
+                </div>
+                
+                <h3>Perspectives d'évolution</h3>
+                <p>Le Dashboard EKOLO continuera d'évoluer pour répondre aux nouveaux défis environnementaux et aux attentes des collectivités :</p>
+                <ul>
+                    <li>Intégration de nouvelles technologies (blockchain pour la traçabilité, IoT étendu)</li>
+                    <li>Développement de fonctionnalités d'analyse prédictive avancée</li>
+                    <li>Extension à de nouveaux types de déchets et pollutions</li>
+                    <li>Interconnexion avec d'autres plateformes environnementales</li>
+                    <li>Personnalisation accrue pour les contextes urbains spécifiques</li>
+                </ul>
+                
+                <div class="highlight">
+                    <strong>💡 Vision finale :</strong> Faire d'EKOLO la plateforme de référence pour la gestion environnementale collaborative, connectant citoyens, autorités et partenaires dans une démarche commune vers des villes plus propres et durables.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">EKOLO DASHBOARD</div>
+            <p class="footer-tagline">Pilotez efficacement la gestion environnementale de votre territoire</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            
+            <p class="copyright">© 2025 EKOLO Dashboard - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Navigation active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.animate-fade-in').forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
